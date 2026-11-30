@@ -95,6 +95,8 @@
     @keyframes border { to { --a: 360deg; } }
     .link.hero .ic { width: 56px; height: 56px; overflow: hidden; padding: 0; background: #000; }
     .link.hero .ic img { width: 100%; height: 100%; object-fit: cover; }
+    .ic.ic-img { overflow: hidden; background: #111; box-shadow: 0 0 0 1px rgba(255,214,0,.35), 0 0 18px rgba(255,170,0,.18); }
+    .ic.ic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
       vertical-align: 2px; background: linear-gradient(135deg, var(--pink2), var(--violet)); color: #fff; }
 
@@ -151,7 +153,7 @@
       { title: "Finds Website", sub: "3600+ finds · QC photos · ratings", url: "finds/", hero: true, tag: "NEW" },
       { title: "Spreadsheet", sub: "The original Potatoreps sheet", url: "https://docs.google.com/spreadsheets/d/1In27Tyf9DnuvnpmoZM942dRA1M5vbkVGOSgnw2mo2V8/edit?usp=sharing", icon: "sheet", color: "linear-gradient(135deg,#16a34a,#15803d)" },
       { title: "Discord", sub: "QC checks, new finds & help", url: "https://discord.gg/gvsSjAGjpZ", icon: "discord", color: "#5865f2" },
-      { title: "LitBuy -70% + $520 coupons", sub: "Register with my link & save on your haul", url: "https://m.litbuy.com/pages/register/index?inviteCode=HTER1BHTX", icon: "gift", color: "linear-gradient(135deg,#ec4899,#a855f7)" }
+      { title: "LitBuy -70% + $520 coupons", sub: "Register with my link & save on your haul", url: "https://m.litbuy.com/pages/register/index?inviteCode=HTER1BHTX", img: "assets/litbuy.png" }
     ];
     const SOCIALS = [
       { name: "TikTok", url: "https://www.tiktok.com/@max_outfit_index", icon: "tiktok" },
@@ -171,7 +173,9 @@
 
     document.getElementById("links").innerHTML = LINKS.filter(l => l.url).map((l, i) => {
       const ext = /^https?:/.test(l.url);
-      const ic = l.hero ? '<span class="ic"><img src="assets/logo.png" alt=""></span>' : `<span class="ic" style="background:${l.color}">${ICONS[l.icon] || ""}</span>`;
+      const ic = l.hero ? '<span class="ic"><img src="assets/logo.png" alt=""></span>'
+        : l.img ? `<span class="ic ic-img"><img src="${esc(l.img)}" alt=""></span>`
+        : `<span class="ic" style="background:${l.color}">${ICONS[l.icon] || ""}</span>`;
       return `<a class="link${l.hero ? " hero" : ""}" href="${esc(l.url)}" ${ext ? 'target="_blank" rel="noopener"' : ""} data-umami-event="Link: ${esc(l.title.split(" –")[0])}" style="animation-delay:${120 + i * 90}ms">
         ${ic}<span class="txt"><b>${esc(l.title)}${l.tag ? `<span class="tag">${esc(l.tag)}</span>` : ""}</b><span>${esc(l.sub)}</span></span>${ARROW}</a>`;
     }).join("");
